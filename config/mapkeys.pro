@@ -126,7 +126,8 @@ mapkey(continued) ~ Close `file_saveas` `type_option`;\
 mapkey(continued) ~ Select `file_saveas` `type_option` 1 `db_617`;\
 mapkey(continued) ~ Activate `file_saveas` `OK`;\
 mapkey(continued) ~ Activate `intf_profile` `pdf_export.pdf_launch_viewer` 0;\
-mapkey(continued) ~ Activate `intf_profile` `OkPshBtn`;
+mapkey(continued) ~ Activate `intf_profile` `OkPshBtn`;\
+mapkey(continued) @SYSTEMpowershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:/Users/Public/Documents/move_latest_pdf.ps1;
 mapkey xd @MAPKEY_NAMEExport DXF (drawing) (xd);@MAPKEY_LABELExport DXF (drawing);\
 mapkey(continued) ~ Command `ProCmdModelSaveAs` ;\
 mapkey(continued) ~ Open `file_saveas` `type_option`;\
