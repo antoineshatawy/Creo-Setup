@@ -1,0 +1,18 @@
+TABLE_DATA
+PRO_VERSION      24
+THREAD_SERIES    PRINT_CLR_PLA
+CLASS            H
+TABLE_UNITS      mm 
+DEPTH_RATIO      1.25
+CALLOUT_FORMAT
+
+
+THREAD_DATA
+FASTENER_ID  BASIC_DIAM  THREAD  TAP_DR  TAP_DEC  PERCENT_THREAD  CLEAR_DR_CLOSE  CLOSE_DEC  CLEAR_DR_FREE  FREE_DEC  CLEAR_DR_MED  MED_DEC  CBOREDIAM   CBOREDEPTH   CSINKDIAM   CSINKANGLE   BOTCSINKDIAM   BOTCSINKANGLE
+M2x.4         2.000         0.4           1.6           1.600         65%           2.3           2.3           2.7           2.7           2.5           2.5           4.5           2.0           0             90            0             90
+M2.5x.45      2.500         0.45          2.05          2.050         65%           2.8           2.8           3.2           3.2           3             3             5.5           2.5           0             90            0             90
+M3x.5         3.000         0.5           2.5           2.500         65%           3.3           3.3           3.7           3.7           3.5           3.5           6.6           3.0           6.82          90            6.82          90
+M4x.7         4.000         0.7           3.3           3.300         65%           4.4           4.4           4.9           4.9           4.6           4.6           8.35          4.0           9.06          90            9.06          90
+M5x.8         5.000         0.8           4.2           4.200         65%           5.4           5.4           5.9           5.9           5.6           5.6           9.85          5.0           11.3          90            11.3          90
+M6x1          6.000         1             5             5.000         65%           6.5           6.5           7.1           7.1           6.7           6.7           11.3          6.0           13.54         90            13.54         90
+M8x1.25       8.000         1.25          6.8           6.800         65%           8.5           8.5           10.1          10.1          9.1           9.1           14.6          8.0           18.02         90            18.02         90

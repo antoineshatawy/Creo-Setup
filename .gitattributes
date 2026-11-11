@@ -1,0 +1,7 @@
+*.prt binary
+*.ui binary
+*.stl binary
+*.pro -text
+*.mtl -text
+*.hol -text
+*.ps1 text eol=crlf
