@@ -17,7 +17,7 @@ pro_unit_mass                   unit_kilogram
 template_solidpart              C:\Users\Public\Documents\Creo_Templates\start_part.prt
 template_sheetmetalpart         $PRO_DIRECTORY\templates\mmns_part_sheetmetal_abs.prt
 template_designasm              $PRO_DIRECTORY\templates\mmns_asm_design_abs.asm
-drawing_setup_file              $PRO_DIRECTORY\text\iso.dtl
+drawing_setup_file              C:\Users\Public\Documents\Creo_Formats\iso_3rd_angle.dtl
 
 
 !---------------------------------------------------------------------
@@ -73,3 +73,5 @@ allow_anatomic_features         yes
 hole_parameter_file_path        C:\Users\Public\Documents\Creo_Holes
 ! Flat-bottom holes by default (3D printing). Type 118 in the Hole dashboard for real drilled holes.
 drilled_hole_tip_angle          180
+! Drawing formats (A3/A4, 3rd angle)
+pro_format_dir                  C:\Users\Public\Documents\Creo_Formats

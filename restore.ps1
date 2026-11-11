@@ -30,6 +30,9 @@ Put "$repo\materials\*.mtl" $Work
 Put "$repo\templates\*" (Join-Path $Work 'Creo_Templates')
 Put "$repo\scripts\*.ps1" $Work
 
+Write-Host 'Drawing formats, title block table, 3rd-angle drawing setup'
+Put "$repo\formats\*" (Join-Path $Work 'Creo_Formats')
+
 Write-Host 'Hole charts (Creo defaults + custom)'
 $holes = Join-Path $Work 'Creo_Holes'
 $creo = Get-ChildItem 'C:\Program Files\PTC' -Directory -Filter 'Creo *' -ErrorAction SilentlyContinue |

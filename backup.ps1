@@ -13,6 +13,13 @@ Copy-Item "$Work\Creo_Templates\*" "$repo\templates\" -Force
 Copy-Item "$Work\creo_cheatsheet.ps1", "$Work\open_latest_stl_in_orca.ps1" "$repo\scripts\" -Force
 Copy-Item "$Work\Creo_Holes\HEATSET_*.hol", "$Work\Creo_Holes\PRINT_CLR_*.hol" "$repo\holes\" -Force
 
+$fmt = Join-Path $Work 'Creo_Formats'
+Copy-Item "$fmt\iso_3rd_angle.dtl", "$fmt\*_sheet.dxf" "$repo\formats\" -Force
+Get-ChildItem $fmt -File | Where-Object { $_.Name -match '^(.+\.(frm|tbl))\.(\d+)$' } |
+  Group-Object { $Matches[1] } | ForEach-Object {
+    $latest = $_.Group | Sort-Object { [int]($_.Name -replace '.*\.','') } | Select-Object -Last 1
+    Copy-Item $latest.FullName (Join-Path "$repo\formats" $_.Name) -Force }
+
 if (Get-Command git -ErrorAction SilentlyContinue) {
   git -C $repo add -A
   git -C $repo commit -m "Backup $(Get-Date -Format 'yyyy-MM-dd HH:mm')"

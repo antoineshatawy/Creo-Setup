@@ -20,11 +20,21 @@ To save changes made in Creo back here: `powershell -ExecutionPolicy Bypass -Fil
 | `config/creo_parametric_customization.ui` | Ribbon (Print Standards tab) and Ctrl+Shift shortcuts | same as mapkeys |
 | `holes/` | `HEATSET_*` insert holes and `PRINT_CLR_*` clearance holes per material | `Creo_Holes` (with Creo's default charts) |
 | `materials/` | PLA 1.24, PETG 1.27, PETG-CF 1.29 g/cm³ | working folder |
+| `formats/` | A3 landscape + A4 portrait formats, title block table, 3rd-angle drawing setup (`iso_3rd_angle.dtl`) | `Creo_Formats` |
 | `templates/start_part.prt` | Start part: mm-N-s, PLA, MODELED_BY / REVISION / DESCRIPTION | `Creo_Templates` |
 | `scripts/` | F12 cheat sheet, STL→Orca helper, insert test generators | working folder |
 | `test-prints/` | Minimal heat-set insert fit test | — |
 
 Press **F12** in Creo for the full, always-current list of mapkeys and shortcuts.
+
+## Drawings
+
+New drawing → uncheck *Use default template* → **Empty with format** → `A3_LANDSCAPE` or `A4_PORTRAIT`.
+The title block fills itself from the part once a view is placed: DESCRIPTION, REVISION, part name, material,
+MODELED_BY, date, scale and sheet. Projection is 3rd angle (set in `iso_3rd_angle.dtl`).
+
+To change the title block, edit the table in the format. Keep `&parameters` inside table cells:
+in a format, loose notes are evaluated immediately and show `-` in drawings.
 
 ## Standards
 
