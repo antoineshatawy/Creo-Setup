@@ -12,7 +12,7 @@ $groups = [ordered]@{
   'Print standards (mm)'     = @('jp','jg','jc','jtp','jtg','jtc','up','ug','uc','u4')
   'Print standards (inch)'   = @('qp','qg','qc','qtp','qtg','qtc','yp','yg','yc','y4')
   'Units'                    = @('ui','um')
-  'Files & export'           = @('xs','xt','xp','xd','ww','of','$F12')
+  'Files & export'           = @('xs','xt','xp','xd','ww','of','$F11','$F12')
 }
 $map = [ordered]@{}
 if (Test-Path $mk) {

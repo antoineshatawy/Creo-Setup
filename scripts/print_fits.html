@@ -1,0 +1,86 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>3D print fits (P2S)</title><style>
+body{font:14px/1.4 'Segoe UI',system-ui,sans-serif;margin:0;background:#f4f5f7;color:#1d2330}
+header{position:sticky;top:0;background:#1d2330;color:#fff;padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;z-index:2}
+header h1{font-size:17px;margin:0 8px 0 0;font-weight:600}
+.seg{display:flex;background:#2c3446;border-radius:6px;overflow:hidden}
+.seg button{background:none;border:0;color:#c9cfdb;padding:6px 11px;font:inherit;cursor:pointer}
+.seg button.on{background:#2f6fd6;color:#fff}
+label.n{display:flex;gap:6px;align-items:center;color:#c9cfdb}
+label.n input{width:80px;padding:6px 8px;border-radius:6px;border:0;font:inherit}
+main{padding:16px 20px;max-width:1300px}
+section{background:#fff;border-radius:8px;padding:12px 16px;margin:0 0 16px;box-shadow:0 1px 2px #0001;overflow-x:auto}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#6b7385;margin:2px 0 8px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:5px 9px;text-align:right;border-top:1px solid #eceef2;white-space:nowrap}
+th{font-size:12px;color:#6b7385;font-weight:600;border-top:0}
+td:first-child,th:first-child{text-align:left}
+td.v{font:600 13px Consolas,monospace;color:#2f6fd6}
+td.s{font:600 13px Consolas,monospace;color:#b4542a}
+tr.big td{background:#f0f5ff}
+.fit{font-weight:600}.iso{color:#6b7385;font-size:12px}
+p.note{color:#4b5366;margin:6px 0;font-size:13px}
+code{background:#eef1f6;padding:1px 4px;border-radius:3px}
+</style></head><body>
+<header><h1>3D print fits</h1>
+<div class="seg" id="unit"><button data-v="mm" class="on">Metric</button><button data-v="in">Imperial</button></div>
+<div class="seg" id="mat"><button data-v="PLA" class="on">PLA</button><button data-v="PETG">PETG</button><button data-v="PETGCF">PETG-CF</button></div>
+<div class="seg" id="case"><button data-v="hole" class="on">Printed hole + metal pin</button><button data-v="pin">Printed pin + metal hole</button><button data-v="pp">Printed + printed</button></div>
+<label class="n">Nominal <input id="nom" type="number" step="any" value="8"> <span id="nu">mm</span></label>
+</header>
+<main>
+<section><h2>Your size: CAD dimensions to model</h2><table id="calc"></table>
+<p class="note" id="explain"></p></section>
+<section><h2>Standard sizes: <span id="stdTitle"></span></h2><table id="std"></table></section>
+<section><h2>How these numbers are built</h2>
+<p class="note"><b>CAD hole Ø = nominal + fit allowance + C</b> &nbsp; <b>CAD pin Ø = nominal − fit allowance − C/2</b> &nbsp; (printed-to-printed: allowance split half to each part).</p>
+<p class="note"><b>C (material compensation) = base + shrink × Ø.</b> Base matches your PRINT_CLR / HEATSET hole charts (PLA 0.10, PETG 0.20, PETG-CF 0.15 mm); shrink adds PLA 0.2 %, PETG 0.3 %, PETG-CF 0.15 % of the diameter, which only matters above ~20 mm.</p>
+<p class="note">Allowances are FDM-scale versions of the ISO 286 classes: an H7/g6 sliding fit on a 0.4 mm nozzle is not achievable, so these target the same <i>feel</i>. Calibrated for a Bambu P2S, 0.4 mm nozzle, 0.2 mm layers, textured PEI, holes printed vertical (axis along Z). Horizontal holes come out ~0.1 mm tighter and slightly oval; add 0.1 or ream. Print a test coupon for anything critical and adjust the base value.</p>
+<p class="note">PLA is brittle in press fits: use <i>Light press</i> rather than <i>Press</i> unless the boss wall is ≥ 2× the pin Ø. PETG creeps: press fits relax over weeks under load.</p>
+</section></main>
+<script>
+const FITS=[
+ {n:'Press',iso:'H7/p6',a:-0.10,u:'Permanent; pins, bearings, dowels. Assemble with a vise or heat.'},
+ {n:'Light press',iso:'H7/n6',a:-0.05,u:'Firm, removable with force; bearing seats in PLA.'},
+ {n:'Transition',iso:'H7/k6',a:0.00,u:'Snug by hand, no play; locating pins.'},
+ {n:'Location slip',iso:'H7/h6',a:0.10,u:'Slides with light push, accurate location.'},
+ {n:'Sliding',iso:'H7/g6',a:0.20,u:'Moves freely, minimal play; hinges, slides.'},
+ {n:'Running',iso:'H8/f7',a:0.30,u:'Rotating shafts, guaranteed free.'},
+ {n:'Loose',iso:'H11/c11',a:0.50,u:'Large play; clearance for bolts, rough assemblies.'}];
+const MAT={PLA:{b:0.10,s:0.002},PETG:{b:0.20,s:0.003},PETGCF:{b:0.15,s:0.0015}};
+const STD={mm:[2,2.5,3,4,5,6,8,10,12,15,16,20,22,25,30,35,40,50],
+ in:[['1/16',1/16],['3/32',3/32],['1/8',1/8],['5/32',5/32],['3/16',3/16],['1/4',.25],['5/16',5/16],['3/8',.375],['7/16',7/16],['1/2',.5],['5/8',.625],['3/4',.75],['7/8',.875],['1',1],['1-1/4',1.25],['1-1/2',1.5],['2',2]]};
+let S={unit:'mm',mat:'PLA',case:'hole'};
+const IN=25.4;
+function C(dmm){const m=MAT[S.mat];return m.b+m.s*dmm}
+function dims(dmm,f){ // returns {hole,pin} in mm (null if not modelled)
+ const c=C(dmm),a=f.a;
+ if(S.case==='hole')return{hole:dmm+a+c,pin:null};
+ if(S.case==='pin')return{hole:null,pin:dmm-a-c/2};
+ return{hole:dmm+a/2+c,pin:dmm-a/2-c/2};}
+function fmt(mm){return S.unit==='mm'?mm.toFixed(2):(mm/IN).toFixed(3)}
+function cols(){return S.case==='hole'?['Hole Ø']:S.case==='pin'?['Pin Ø']:['Hole Ø','Pin Ø']}
+function cells(d){let r='';if(d.hole!==null)r+=`<td class=v>${fmt(d.hole)}</td>`;if(d.pin!==null)r+=`<td class=s>${fmt(d.pin)}</td>`;return r}
+function render(){
+ const u=S.unit,nomIn=parseFloat(document.getElementById('nom').value)||0,dmm=u==='mm'?nomIn:nomIn*IN;
+ document.getElementById('nu').textContent=u==='mm'?'mm':'in';
+ let h=`<tr><th>Fit</th><th style="text-align:left">ISO feel</th>${cols().map(c=>`<th>${c}</th>`).join('')}<th>Allowance</th><th style="text-align:left">Use</th></tr>`;
+ for(const f of FITS)h+=`<tr><td class=fit>${f.n}</td><td class=iso style="text-align:left">${f.iso}</td>${cells(dims(dmm,f))}<td>${(f.a>=0?'+':'')+fmt(f.a)}</td><td style="text-align:left;white-space:normal">${f.u}</td></tr>`;
+ document.getElementById('calc').innerHTML=h;
+ const c=C(dmm),m=S.mat.replace('CF','-CF');
+ document.getElementById('explain').innerHTML=`${m} compensation C at this size: <code>${fmt(c)} ${u}</code>. Blue = model the hole at this Ø, orange = model the pin at this Ø.`;
+ const list=u==='mm'?STD.mm.map(v=>[String(v),v]):STD.in;
+ document.getElementById('stdTitle').textContent=`${m}, ${{hole:'printed hole, metal pin',pin:'printed pin, metal hole',pp:'printed to printed'}[S.case]}, ${u}`;
+ const nc=cols().length;
+ let t=`<tr><th rowspan=2>Nominal</th>${FITS.map(f=>`<th colspan=${nc} style="text-align:center">${f.n}</th>`).join('')}</tr><tr>${FITS.map(()=>cols().map(c=>`<th>${c.replace(' Ø','')}</th>`).join('')).join('')}</tr>`;
+ for(const [lab,v] of list){const d=u==='mm'?v:v*IN;const big=Math.abs(v-nomIn)<1e-9?' class=big':'';
+  t+=`<tr${big}><td class=fit>${lab}${u==='in'?'"':''}</td>${FITS.map(f=>cells(dims(d,f))).join('')}</tr>`;}
+ document.getElementById('std').innerHTML=t;
+ try{localStorage.setItem('fits',JSON.stringify({...S,nom:nomIn}))}catch(e){}}
+function seg(id,key){const el=document.getElementById(id);el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(key==='unit'&&b.dataset.v!==S.unit){const n=document.getElementById('nom');const v=parseFloat(n.value)||0;n.value=b.dataset.v==='in'?+(v/IN).toFixed(4):+(v*IN).toFixed(2);}
+ S[key]=b.dataset.v;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render();};}
+try{const p=JSON.parse(localStorage.getItem('fits')||'null');if(p){S={unit:p.unit,mat:p.mat,case:p.case};document.getElementById('nom').value=p.nom;
+ for(const[id,k]of[['unit','unit'],['mat','mat'],['case','case']])document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x.dataset.v===S[k]));}}catch(e){}
+seg('unit','unit');seg('mat','mat');seg('case','case');
+document.getElementById('nom').oninput=render;render();
+</script></body></html>

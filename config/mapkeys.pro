@@ -336,3 +336,5 @@ mapkey(continued) ~ Activate `finder` `FOkPush`;\
 mapkey(continued) ~ Close `mdlprops_dlg` `mdlprops_dlg`;
 mapkey $F12 @MAPKEY_NAMEMapkey cheat sheet (F12);@MAPKEY_LABELMapkey cheat sheet;\
 mapkey(continued) @SYSTEMpowershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:/Users/Public/Documents/creo_cheatsheet.ps1;
+mapkey $F11 @MAPKEY_NAME3D print fits table (F11);@MAPKEY_LABEL3D print fits;\
+mapkey(continued) @SYSTEMpowershell -NoProfile -WindowStyle Hidden -Command Start-Process C:/Users/Public/Documents/print_fits.html;
